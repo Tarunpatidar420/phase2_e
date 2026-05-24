@@ -1,0 +1,15 @@
+<% if(sucessMsg && sucessMsg.length > 0){ %>
+
+<div class="alert alert-success" role="alert">
+    <h2><%= sucessMsg %></h2>
+</div>
+
+<% } %>
+<!-- error -->
+ <% if(errMsg && errMsg.length > 0){ %>
+
+<div class="alert alert-danger" role="alert">
+    <h2><%= errMsg %></h2>
+</div>
+
+<% } %>

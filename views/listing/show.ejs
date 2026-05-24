@@ -1,0 +1,89 @@
+<% layout("layouts/boilerplate")%>
+<body>
+   
+   <div class="row">
+    <div class="col">
+      <ul class="showdataByid">
+    <h2>    show all data</h2>
+   
+      <li><b class="heading">Image:</b>
+  <img src="<%= mydata.image.url %>"  alt="listing image"width="900px" height="350px"></li>
+    
+   
+    <li><b class="heading">Title:</b><%=mydata.title %></li>
+    <h2>Owner: <b><%= mydata.owner.username%></b></h2>
+    <br>
+     <li><b  class="heading">description: </b><%=mydata.description %></li>
+      <li><b  class="heading" >Price: </b> &#8377;<%=mydata.price.toLocaleString("en-IN")%></li>
+       <li><b  class="heading">Location:</b><%=mydata.location %></li>
+        <li><b  class="heading">country:</b><%=mydata.country %></li>
+ 
+
+  <%if(currentUser&& currentUser._id.equals(mydata.owner._id)){%>
+<div class="btn">
+   <a class="editbtn"  href="/listen/<%=mydata._id%>/edit">
+    <button class="btn btn-dark">Edit</button>
+   </a>
+   <br><br>
+   <form method="post" action="/listen/<%=mydata._id %>?_method=DELETE">
+    <button class="btn btn-dark">delete</button>
+</form>
+</div>
+<%}%>
+
+
+    </ul> 
+    </div>
+   </div>
+    
+<hr>
+
+
+
+    <!-- review form -->
+   <div class="col-8 offset-3">
+    <%if(currentUser){%>
+    <h4>review form</h4>
+    <form method="post" action="/listen/<%=mydata.id%>/review"novalidate  class="needs-validation">
+      <div>
+        <label for="rating">Rating</label>
+        <input type="range" min="1" max="5" id="rating" name="review[rating]" >
+      </div>
+
+      <div>
+        <label for="comment">comment</label>
+        <textarea name="review[comment]" id="comment" rows="4" cols="30" class="form-control" required></textarea>
+          <div class="invalid-feedback">please submit some comments</div>
+      </div>
+    
+      <br>
+     <button class="btn btn-dark">submit</button>
+    </form>
+    <%}%>
+   </div>
+   
+
+
+
+
+   <hr>
+   <h2>All review</h2>
+  
+<div class="row">
+    <%for( let ele of mydata.reviews){%>
+      <div class="card review-card col-3 m-2">
+        <div class="card-body">
+    <h5 class="card-title">tarun</h5>
+    <p class="card-text"><%= ele.comment%></p>
+     <p class="card-text"><%= ele.rating%></p>
+
+     <!-- delete review -->
+     <form method="post" action="/listen/<%= mydata.id%>/review/<%= ele.id%>?_method=delete">
+          <button class="btn btn-danger">delete</button>
+        </form>
+
+      </div>
+       </div>
+        <%}%>
+    </div>
+</body>
